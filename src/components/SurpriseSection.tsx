@@ -56,11 +56,16 @@ const SurpriseSection = () => {
                     variant="surprise"
                     size="xl"
                     onClick={() => setIsRevealed(true)}
-                    className="group"
+                    className="
+                      group
+                      px-4 py-2 text-sm gap-2
+                      sm:px-6 sm:py-3 sm:text-base
+                      lg:px-8 lg:py-4 lg:text-lg
+                    "
                   >
-                    <Gift className="w-5 h-5" />
+                    <Gift className="w-4 h-4 sm:w-5 sm:h-5" />
                     <span>Open Your Surprise</span>
-                    <Sparkles className="w-5 h-5" />
+                    <Sparkles className="w-4 h-4 sm:w-5 sm:h-5" />
                   </Button>
                 </motion.div>
               ) : (

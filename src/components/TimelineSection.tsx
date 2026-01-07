@@ -21,15 +21,15 @@ const timelineEvents = [
   },
   {
     icon: "🎉",
-    title: "Special Anniversaries",
+    title: "Special Monthsary",
     date: "Celebrations",
-    description: "Every milestone we've celebrated together makes our bond stronger.",
+    description: "Our first monthsary we've celebrated together on samgy makes our bond stronger.",
   },
   {
     icon: "💍",
     title: "Our Future",
     date: "Dreams Together",
-    description: "The beautiful journey ahead, hand in hand, heart to heart.",
+    description: "The beautiful journey ahead, hand in hand, heart to heart. soon",
   },
 ];
 
