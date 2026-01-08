@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Play, Pause, Music } from "lucide-react";
 
@@ -7,17 +7,32 @@ const MusicSection = () => {
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef(null);
 
-  const togglePlay = () => {
+  const togglePlay = async () => {
     if (!audioRef.current) return;
 
-    if (isPlaying) {
-      audioRef.current.pause();
-    } else {
-      audioRef.current.play();
+    try {
+      if (isPlaying) {
+        audioRef.current.pause();
+      } else {
+        audioRef.current.volume = 1;
+        await audioRef.current.play(); // browser-safe
+      }
+      setIsPlaying(!isPlaying);
+    } catch (err) {
+      console.error("Audio play failed:", err);
     }
-
-    setIsPlaying(!isPlaying);
   };
+
+  // Reset state when music ends
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    const handleEnded = () => setIsPlaying(false);
+    audio.addEventListener("ended", handleEnded);
+
+    return () => audio.removeEventListener("ended", handleEnded);
+  }, []);
 
   return (
     <section className="py-24 gradient-hero relative overflow-hidden">
@@ -25,8 +40,12 @@ const MusicSection = () => {
       <div className="absolute top-10 left-10 text-5xl opacity-30">🎵</div>
       <div className="absolute bottom-10 right-10 text-5xl opacity-30">💕</div>
 
-      {/* Hidden audio element */}
-      <audio ref={audioRef} src="/music/our-song.mp3" />
+      {/* AUDIO FIXED: must be inside /public */}
+      <audio
+        ref={audioRef}
+        src="/public/music/oursong.mp3"
+        preload="auto"
+      />
 
       <div className="container mx-auto px-6">
         <motion.div
@@ -72,7 +91,7 @@ const MusicSection = () => {
                 A song that tells our story
               </p>
 
-              {/* Fake Progress Bar (visual only) */}
+              {/* Visual Progress Bar */}
               <div className="w-full h-2 bg-rose-light rounded-full mb-4 overflow-hidden">
                 <motion.div
                   className="h-full bg-gradient-to-r from-rose to-gold rounded-full"
