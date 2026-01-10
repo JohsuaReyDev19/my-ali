@@ -143,7 +143,7 @@ const SurpriseSection = () => {
                     transition={{ delay: 1 }}
                     className="mt-8 font-script text-2xl text-gradient"
                   >
-                    You are my forever 💖
+                    You are my forever Ali💖
                   </motion.p>
                 </motion.div>
               )}
